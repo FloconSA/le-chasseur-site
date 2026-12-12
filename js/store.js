@@ -89,14 +89,26 @@ export async function serieDe(symbole, plage) {
   return series.get(cle);
 }
 
+// Relit lignes et prénoms (un autre téléphone a pu les changer), puis les cours.
+// Une coupure garde simplement ce qui est déjà affiché.
+async function actualiser() {
+  try {
+    const [personnes, lignes] = await Promise.all([api.lirePersonnes(), api.lireLignes()]);
+    etat.personnes = personnes;
+    etat.lignes = lignes;
+    prevenir('lignes');
+  } catch { /* hors ligne : on garde l'écran tel quel */ }
+  await rafraichirCours();
+}
+
 let minuteur = null;
 export function demarrerRafraichissement() {
   const lancer = () => {
     clearInterval(minuteur);
-    minuteur = setInterval(() => { if (document.visibilityState === 'visible') rafraichirCours(); }, RAFRAICHIR_MS);
+    minuteur = setInterval(() => { if (document.visibilityState === 'visible') actualiser(); }, RAFRAICHIR_MS);
   };
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') { rafraichirCours(); lancer(); }
+    if (document.visibilityState === 'visible') { actualiser(); lancer(); }
   });
   lancer();
 }
