@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a0d0c">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LE CHASSEUR">
+  <title>LE CHASSEUR</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="entete">
+      <a class="logo" href="#/portefeuilles">LE CHASSEUR<span class="curseur" aria-hidden="true">_</span></a>
+      <div class="entete-droite">
+        <span id="etat-cours" aria-live="polite"></span>
+        <button class="bouton-aide" id="bouton-aide" type="button" aria-label="Aide">?</button>
+      </div>
+    </header>
+    <main id="vue" tabindex="-1"></main>
+  </div>
+  <nav class="nav" aria-label="Navigation principale">
+    <div class="nav-dedans">
+      <a href="#/portefeuilles" data-vue="portefeuilles">PORTEFEUILLES</a>
+      <a href="#/news" data-vue="news">NEWS</a>
+      <a href="#/pistes" data-vue="pistes">PISTES</a>
+    </div>
+  </nav>
+  <div class="bandeau" id="bandeau" role="status" aria-live="polite" inert><span id="bandeau-texte"></span><button type="button" id="bandeau-annuler">ANNULER</button></div>
+  <div id="couche-feuille"></div>
+  <noscript><p style="padding:20px">LE CHASSEUR a besoin de JavaScript pour fonctionner.</p></noscript>
+</body>
+</html>
